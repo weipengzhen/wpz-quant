@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import pandas as pd
 
@@ -58,7 +58,7 @@ def build_signal_for_trade_date(
 def parse_args() -> argparse.Namespace:
     """解析命令行参数。"""
     parser = argparse.ArgumentParser(description="计算指定日期的双动量策略结果")
-    parser.add_argument("--date", default=datetime.now().strftime("%Y%m%d"), help="交易日期，格式如 20260325，默认使用今天")
+    parser.add_argument("--date", default=(datetime.now() - timedelta(days=1)).strftime("%Y%m%d"), help="交易日期，格式如 20260325，默认使用前一天数据")
     parser.add_argument("--holding-code", default="", help="当前持仓代码，可选")
     parser.add_argument("--entry-price", type=float, default=0.0, help="当前持仓成本价，可选")
     return parser.parse_args()

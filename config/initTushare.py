@@ -13,5 +13,12 @@ def initTushare():
     pro = ts.pro_api(token)
 
     pro._DataApi__token = token  # 保证有这个代码，不然不可以获取
-    pro._DataApi__http_url = "http://lianghua.nanyangqiankun.top"  # 保证有这个代码，不然不可以获取
+    # pro._DataApi__http_url = "http://lianghua.nanyangqiankun.top"  # 保证有这个代码，不然不可以获取
+    pro._DataApi__http_url = "http://139.196.25.182"  # 保证有这个代码，不然不可以获取
+    print("Tushare 初始化成功", pro,ts.__version__)
+    df = pro.daily(ts_code='000001.SZ', start_date='20240101', end_date='20240131')
+
+    print(df)
+    if pro is None:
+        raise ValueError("Tushare 初始化失败")
     return pro
